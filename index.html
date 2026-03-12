@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>PracticalQuiz2 – Dinner Date Scene</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aframe/1.4.2/aframe.min.js"></script>
+  <style>
+    body { margin:0; overflow:hidden; }
+    #ui {
+      position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+      background:rgba(0,0,0,0.55); color:#f9e4c8;
+      font-family:'Georgia',serif; font-size:13px; letter-spacing:1px;
+      padding:8px 24px; border-radius:30px;
+      border:1px solid rgba(255,180,80,0.45);
+      pointer-events:none; z-index:99;
+    }
+  </style>
+</head>
+<body>
+<div id="ui">🕯️ Romantic Dinner Date &nbsp;·&nbsp; Drag to look &nbsp;·&nbsp; W/A/S/D to move</div>
+
+<a-scene
+  background="color:#0d0705"
+  renderer="antialias:true; colorManagement:true; physicallyCorrectLights:true"
+  shadow="type:pcfsoft"
+>
+
+  <a-entity id="rig" position="0 1.6 4.2" rotation="-22 0 0">
+    <a-camera
+      look-controls="pointerLockEnabled:false"
+      wasd-controls="acceleration:12"
+      fov="60"
+    ></a-camera>
+  </a-entity>
+
+  <a-light type="ambient" color="#ffcc88" intensity="0.6"></a-light>
+  <a-light type="point" color="#fff5e0" intensity="3.5"
+    position="0 2.5 0.5" distance="5" decay="1.5" cast-shadow="true"></a-light>
+  <a-light type="directional" color="#ffd580" intensity="0.5" position="-3 4 3"></a-light>
+  <a-light type="point" color="#ff8800" intensity="1.2"
+    position="0 1.2 0.1" distance="2.5" decay="2"></a-light>
+  <a-light type="directional" color="#aa88ff" intensity="0.18" position="1 3 -4"></a-light>
+
+  <a-box position="0 0 0" width="16" height="0.05" depth="16"
+    material="color:#2a1505; roughness:0.7" shadow="receive:true"></a-box>
+  <a-box position="0 0.03  0"  width="16" height="0.008" depth="0.04" material="color:#1a0d02"></a-box>
+  <a-box position="0 0.03  1.5" width="16" height="0.008" depth="0.04" material="color:#1a0d02"></a-box>
+  <a-box position="0 0.03 -1.5" width="16" height="0.008" depth="0.04" material="color:#1a0d02"></a-box>
+  <a-box position="0 0.03  3"   width="16" height="0.008" depth="0.04" material="color:#1a0d02"></a-box>
+  <a-box position="0 0.03 -3"   width="16" height="0.008" depth="0.04" material="color:#1a0d02"></a-box>
+
+  <a-box position="0 3 -6" width="16" height="6.5" depth="0.15"
+    material="color:#3a0a14; roughness:0.95" shadow="receive:true"></a-box>
+  <a-box position="-8 3 0" width="0.15" height="6.5" depth="16" material="color:#2e0810; roughness:0.95"></a-box>
+  <a-box position=" 8 3 0" width="0.15" height="6.5" depth="16" material="color:#2e0810; roughness:0.95"></a-box>
+  <a-box position="0 6.5 0" width="16" height="0.12" depth="16" material="color:#1a0508; roughness:1"></a-box>
+  <a-box position="0 0.12 -5.92"  width="16"   height="0.24" depth="0.09" material="color:#6b2030"></a-box>
+  <a-box position="-7.92 0.12 0"  width="0.09" height="0.24" depth="16"   material="color:#6b2030"></a-box>
+  <a-box position=" 7.92 0.12 0"  width="0.09" height="0.24" depth="16"   material="color:#6b2030"></a-box>
+
+  <a-entity position="0 6.4 0.5">
+    <a-cylinder radius="0.015" height="1.6" material="color:#888; roughness:0.3; metalness:0.8" position="0 -0.8 0"></a-cylinder>
+    <a-torus radius="0.45" radius-tubular="0.025" rotation="90 0 0"
+      material="color:#b8860b; roughness:0.2; metalness:0.9" position="0 -1.65 0"></a-torus>
+    <a-cylinder radius="0.01" height="0.38" material="color:#b8860b; roughness:0.3; metalness:0.8"
+      position=" 0.45 -1.65 0" rotation="0 0 90"></a-cylinder>
+    <a-cylinder radius="0.01" height="0.38" material="color:#b8860b; roughness:0.3; metalness:0.8"
+      position="-0.45 -1.65 0" rotation="0 0 90"></a-cylinder>
+    <a-cylinder radius="0.01" height="0.38" material="color:#b8860b; roughness:0.3; metalness:0.8"
+      position="0  -1.65  0.45" rotation="90 0 0"></a-cylinder>
+    <a-cylinder radius="0.01" height="0.38" material="color:#b8860b; roughness:0.3; metalness:0.8"
+      position="0  -1.65 -0.45" rotation="90 0 0"></a-cylinder>
+    <a-sphere radius="0.04" material="color:#fffaaa; emissive:#ffee55; emissiveIntensity:3" position=" 0.64 -1.65 0"></a-sphere>
+    <a-sphere radius="0.04" material="color:#fffaaa; emissive:#ffee55; emissiveIntensity:3" position="-0.64 -1.65 0"></a-sphere>
+    <a-sphere radius="0.04" material="color:#fffaaa; emissive:#ffee55; emissiveIntensity:3" position="0 -1.65  0.64"></a-sphere>
+    <a-sphere radius="0.04" material="color:#fffaaa; emissive:#ffee55; emissiveIntensity:3" position="0 -1.65 -0.64"></a-sphere>
+    <a-light type="point" color="#ffcc44" intensity="1.5" position="0 -1.65 0" distance="8" decay="2"></a-light>
+  </a-entity>
+
+  <a-entity position="0 3.5 -5.88">
+    <a-box width="2.8" height="2.0" depth="0.08" material="color:#5a1520; roughness:0.6; metalness:0.3"></a-box>
+    <a-box width="2.4" height="1.6" depth="0.05" material="color:#0a0a1a; roughness:0.9" position="0 0 0.05"></a-box>
+    <a-sphere radius="0.32" material="color:#f5e070; roughness:0.8; emissive:#e8c000; emissiveIntensity:0.3"
+      position="-0.4 0.22 0.1" scale="1 1 0.15"></a-sphere>
+    <a-sphere radius="0.55" material="color:#ff4466; roughness:1"
+      position="0.3 -0.1 0.09" scale="1.2 0.8 0.12"></a-sphere>
+    <a-sphere radius="0.22" material="color:#88aaff; roughness:1"
+      position="0.5 0.4 0.1" scale="0.6 1 0.1"></a-sphere>
+  </a-entity>
+
+  <a-entity position="-7.88 2.8 -1">
+    <a-box width="0.08" height="0.35" depth="0.18" material="color:#b8860b; roughness:0.3; metalness:0.7"></a-box>
+    <a-cone radius-top="0.14" radius-bottom="0.05" height="0.22" side="double"
+      material="color:#d4880a; roughness:0.6; opacity:0.85; transparent:true"
+      position="0.1 0.2 0"></a-cone>
+    <a-sphere radius="0.04" material="color:#fffaaa; emissive:#ffee55; emissiveIntensity:3" position="0.1 0.1 0"></a-sphere>
+    <a-light type="point" color="#ffaa33" intensity="0.8" position="0.1 0.1 0" distance="3" decay="2"></a-light>
+  </a-entity>
+  <a-entity position="7.88 2.8 -1" rotation="0 180 0">
+    <a-box width="0.08" height="0.35" depth="0.18" material="color:#b8860b; roughness:0.3; metalness:0.7"></a-box>
+    <a-cone radius-top="0.14" radius-bottom="0.05" height="0.22" side="double"
+      material="color:#d4880a; roughness:0.6; opacity:0.85; transparent:true"
+      position="0.1 0.2 0"></a-cone>
+    <a-sphere radius="0.04" material="color:#fffaaa; emissive:#ffee55; emissiveIntensity:3" position="0.1 0.1 0"></a-sphere>
+    <a-light type="point" color="#ffaa33" intensity="0.8" position="0.1 0.1 0" distance="3" decay="2"></a-light>
+  </a-entity>
+
+  <a-cylinder radius="2.2" height="0.014" segments-radial="64"
+    material="color:#5a0a18; roughness:0.95" position="0 0.032 0" shadow="receive:true"></a-cylinder>
+  <a-torus radius="2.15" radius-tubular="0.055" rotation="90 0 0"
+    material="color:#c8a020; roughness:0.8" position="0 0.042 0"></a-torus>
+  <a-torus radius="1.85" radius-tubular="0.028" rotation="90 0 0"
+    material="color:#c8a020; roughness:0.8" position="0 0.042 0"></a-torus>
+
+
+  <a-entity id="table">
+    <a-cylinder radius="0.04" height="0.82" material="color:#1a0808; roughness:0.5; metalness:0.2"
+      position=" 0.55 0.41  0.38" shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.04" height="0.82" material="color:#1a0808; roughness:0.5; metalness:0.2"
+      position="-0.55 0.41  0.38" shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.04" height="0.82" material="color:#1a0808; roughness:0.5; metalness:0.2"
+      position=" 0.55 0.41 -0.38" shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.04" height="0.82" material="color:#1a0808; roughness:0.5; metalness:0.2"
+      position="-0.55 0.41 -0.38" shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.055" height="0.03" material="color:#c8a020; roughness:0.2; metalness:0.9"
+      position=" 0.55 0.015  0.38"></a-cylinder>
+    <a-cylinder radius="0.055" height="0.03" material="color:#c8a020; roughness:0.2; metalness:0.9"
+      position="-0.55 0.015  0.38"></a-cylinder>
+    <a-cylinder radius="0.055" height="0.03" material="color:#c8a020; roughness:0.2; metalness:0.9"
+      position=" 0.55 0.015 -0.38"></a-cylinder>
+    <a-cylinder radius="0.055" height="0.03" material="color:#c8a020; roughness:0.2; metalness:0.9"
+      position="-0.55 0.015 -0.38"></a-cylinder>
+    <a-box width="1.4" height="0.08" depth="1.0"
+      material="color:#1c0a04; roughness:0.45; metalness:0.08"
+      position="0 0.86 0" shadow="cast:true; receive:true"></a-box>
+    <a-box width="1.42" height="0.025" depth="1.02"
+      material="color:#c8a020; roughness:0.22; metalness:0.88"
+      position="0 0.822 0"></a-box>
+    <a-box width="1.38" height="0.014" depth="0.98"
+      material="color:#8b0000; roughness:0.92"
+      position="0 0.907 0"></a-box>
+    <a-box width="1.38" height="0.28" depth="0.014"
+      material="color:#8b0000; roughness:0.92"
+      position="0 0.77 0.497"></a-box>
+    <a-box width="1.38" height="0.28" depth="0.014"
+      material="color:#8b0000; roughness:0.92"
+      position="0 0.77 -0.497"></a-box>
+    <a-box width="0.014" height="0.28" depth="0.98"
+      material="color:#8b0000; roughness:0.92"
+      position="-0.697 0.77 0"></a-box>
+    <a-box width="0.014" height="0.28" depth="0.98"
+      material="color:#8b0000; roughness:0.92"
+      position=" 0.697 0.77 0"></a-box>
+  </a-entity>
+
+  <a-entity position="-0.42 0 -0.22">
+    <a-cylinder radius="0.2" height="0.70"
+      material="color:#1d8c3a; roughness:0.3; metalness:0.4"
+      position="0 1.214 0" shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.162" height="0.20"
+      material="color:#0e5520; roughness:0.4; metalness:0.35"
+      position="0 1.364 0"></a-cylinder>
+    <a-cylinder radius="0.163" height="0.28"
+      material="color:#fef9e7; roughness:0.9"
+      position="0 1.114 0"></a-cylinder>
+    <a-cylinder radius="0.164" height="0.045"
+      material="color:#7b3c12; roughness:0.85"
+      position="0 1.194 0"></a-cylinder>
+    <a-text value="MILO" position="0 1.214 0.202" align="center" color="#ffff00" width="1.2" shader="flat"></a-text>
+    <a-text value="MILO" position="0.202 1.214 0" rotation="0 90 0" align="center" color="#ffff00" width="1.2" shader="flat"></a-text>
+    <a-text value="MILO" position="0 1.214 -0.202" rotation="0 180 0" align="center" color="#ffff00" width="1.2" shader="flat"></a-text>
+    <a-text value="MILO" position="-0.202 1.214 0" rotation="0 270 0" align="center" color="#ffff00" width="1.2" shader="flat"></a-text>
+    <a-cylinder radius="0.172" height="0.05"
+      material="color:#8b5a2a; roughness:0.28; metalness:0.65"
+      position="0 1.539 0"></a-cylinder>
+    <a-torus radius="0.172" radius-tubular="0.012" rotation="90 0 0"
+      material="color:#6b3e18; roughness:0.2; metalness:0.75"
+      position="0 1.567 0"></a-torus>
+    <a-cylinder radius="0.172" height="0.022"
+      material="color:#444; roughness:0.2; metalness:0.9"
+      position="0 0.925 0"></a-cylinder>
+  </a-entity>
+
+  <a-entity position="0.42 0 -0.22">
+    <a-cylinder radius="0.14" height="0.55"
+      material="color:#d8d8d8; roughness:0.25; metalness:0.75"
+      position="0 1.189 0" shadow="cast:true"></a-cylinder>
+    <a-cylinder radius="0.142" height="0.30"
+      material="color:#0d47a1; roughness:0.65; metalness:0.1"
+      position="0 1.089 0"></a-cylinder>
+    <a-cylinder radius="0.143" height="0.12"
+      material="color:#f0f4ff; roughness:0.85"
+      position="0 1.289 0"></a-cylinder>
+    <a-cylinder radius="0.144" height="0.04"
+      material="color:#cc1100; roughness:0.8"
+      position="0 1.229 0"></a-cylinder>
+    <a-text value="MILK" position="0 1.189 0.142" align="center" color="#0000ff" width="1.0" shader="flat"></a-text>
+    <a-text value="MILK" position="0.142 1.189 0" rotation="0 90 0" align="center" color="#0000ff" width="1.0" shader="flat"></a-text>
+    <a-text value="MILK" position="0 1.189 -0.142" rotation="0 180 0" align="center" color="#0000ff" width="1.0" shader="flat"></a-text>
+    <a-text value="MILK" position="-0.142 1.189 0" rotation="0 270 0" align="center" color="#0000ff" width="1.0" shader="flat"></a-text>
+    <a-cylinder radius="0.148" height="0.045"
+      material="color:#bbbbbb; roughness:0.15; metalness:0.95"
+      position="0 1.487 0"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.014"
+      material="color:#222; roughness:1"
+      position="0.05 1.511 0.01"></a-cylinder>
+    <a-cylinder radius="0.148" height="0.028"
+      material="color:#bbbbbb; roughness:0.15; metalness:0.95"
+      position="0 0.928 0"></a-cylinder>
+  </a-entity>
+
+
+  <a-entity position="0 0 -0.28">
+    <a-cylinder radius="0.09" height="0.92"
+      material="color:#c8a020; roughness:0.18; metalness:0.92"
+      position="0 0.925 0"></a-cylinder>
+    <a-torus radius="0.088" radius-tubular="0.01" rotation="90 0 0"
+      material="color:#a07818; roughness:0.15; metalness:0.95"
+      position="0 0.934 0"></a-torus>
+    <a-cylinder radius="0.045" height="0.98"
+      material="color:#fffbf0; roughness:0.9"
+      position="0 1.054 0" shadow="cast:true"></a-cylinder>
+    <a-sphere radius="0.05" material="color:#fff8e0; roughness:0.88"
+      position="0.01 1.188 0.02" scale="1 0.35 1"></a-sphere>
+    <a-sphere radius="0.05" material="color:#fff8e0; roughness:0.88"
+      position="-0.02 1.185 -0.01" scale="0.8 0.3 0.8"></a-sphere>
+    <a-cone radius-bottom="0.018" radius-top="0.03" height="0.07"
+      material="color:#ff9500; emissive:#ff7700; emissiveIntensity:3; transparent:true; opacity:0.95"
+      position="0 1.228 0"
+      animation="property:rotation; from:0 0 -6; to:0 0 6; loop:true; dur:500; easing:easeInOutSine; dir:alternate">
+    </a-cone>
+    <a-cone radius-bottom="0.09" radius-top="0.01" height="0.95"
+      material="color:#fffde0; emissive:#ffffff; emissiveIntensity:6; transparent:true; opacity:0.95"
+      position="0 1.238 0"></a-cone>
+  </a-entity>
+
+
+  <a-entity position="0 0 0.02">
+    
+    <a-cylinder radius="0.085" height="0.04" segments-radial="20"
+      material="color:#c8a020; roughness:0.2; metalness:0.85"
+      position="0 0.934 0"></a-cylinder>
+    
+    <a-cylinder radius-bottom="0.075" radius-top="0.055" height="0.16" segments-radial="20"
+      material="color:#8b0a40; roughness:0.15; metalness:0.6"
+      position="0 1.014 0"></a-cylinder>
+    
+    <a-cylinder radius-bottom="0.055" radius-top="0.065" height="0.1" segments-radial="20"
+      material="color:#8b0a40; roughness:0.15; metalness:0.6"
+      position="0 1.144 0"></a-cylinder>
+    
+    <a-torus radius="0.065" radius-tubular="0.01" rotation="90 0 0"
+      material="color:#c8a020; roughness:0.18; metalness:0.88"
+      position="0 1.196 0"></a-torus>
+
+    
+    <a-cylinder radius="0.006" height="0.32" material="color:#2a7a22" position=" 0    1.38  0"    ></a-cylinder>
+    <a-cylinder radius="0.006" height="0.28" material="color:#2a7a22" position=" 0.06 1.36  0.04" rotation="0 0  12"></a-cylinder>
+    <a-cylinder radius="0.006" height="0.28" material="color:#2a7a22" position="-0.06 1.36 -0.02" rotation="0 0 -10"></a-cylinder>
+    <a-cylinder radius="0.006" height="0.26" material="color:#2a7a22" position=" 0.03 1.35 -0.05" rotation="0 0  6"></a-cylinder>
+    <a-cylinder radius="0.006" height="0.26" material="color:#2a7a22" position="-0.03 1.35  0.05" rotation="0 0 -6"></a-cylinder>
+
+    
+    
+    <a-sphere radius="0.055" material="color:#ff1a4a; roughness:0.8; emissive:#cc0030; emissiveIntensity:0.4"
+      position=" 0    1.543 0"></a-sphere>
+    <a-sphere radius="0.03"  material="color:#ffaaaa; roughness:0.9"
+      position=" 0.04 1.565 0.02"></a-sphere>
+    <a-sphere radius="0.03"  material="color:#ffaaaa; roughness:0.9"
+      position="-0.04 1.560 -0.02"></a-sphere>
+    
+    <a-sphere radius="0.048" material="color:#ff69b4; roughness:0.8; emissive:#dd3090; emissiveIntensity:0.35"
+      position=" 0.06 1.523 0.04"></a-sphere>
+    
+    <a-sphere radius="0.042" material="color:#ffe033; roughness:0.8; emissive:#ffcc00; emissiveIntensity:0.5"
+      position="-0.06 1.514 -0.02"></a-sphere>
+    
+    <a-sphere radius="0.038" material="color:#ffffff; roughness:0.8; emissive:#ddddff; emissiveIntensity:0.3"
+      position=" 0.03 1.506 -0.05"></a-sphere>
+    
+    <a-sphere radius="0.036" material="color:#ff8c00; roughness:0.8; emissive:#dd6000; emissiveIntensity:0.4"
+      position="-0.03 1.508  0.05"></a-sphere>
+
+    
+    <a-box width="0.03" height="0.001" depth="0.075" material="color:#1a6612; roughness:0.9"
+      position=" 0.08 1.32 0" rotation="0 -25 22"></a-box>
+    <a-box width="0.03" height="0.001" depth="0.065" material="color:#1a6612; roughness:0.9"
+      position="-0.08 1.30 0" rotation="0  30 -18"></a-box>
+  </a-entity>
+
+
+  <a-entity position="0 0 0.28">
+    
+    <a-cylinder radius="0.26" height="0.022" segments-radial="48"
+      material="color:#f5f5f0; roughness:0.3; metalness:0.08"
+      position="0 0.925 0" shadow="cast:true"></a-cylinder>
+    
+    <a-torus radius="0.253" radius-tubular="0.009" rotation="90 0 0"
+      material="color:#c8a020; roughness:0.15; metalness:0.9"
+      position="0 0.934 0"></a-torus>
+    
+    <a-torus radius="0.21" radius-tubular="0.006" rotation="90 0 0"
+      material="color:#ddd8cc; roughness:0.4"
+      position="0 0.934 0"></a-torus>
+    
+    <a-cylinder radius="0.19" height="0.008" segments-radial="48"
+      material="color:#eeeae2; roughness:0.35"
+      position="0 0.930 0"></a-cylinder>
+    
+    <a-box width="0.22" height="0.018" depth="0.15"
+      material="color:#4a2008; roughness:0.75"
+      position="0 0.945 0" rotation="0 15 0" scale="1 1 1"></a-box>
+    
+    <a-box width="0.18" height="0.006" depth="0.018"
+      material="color:#2a0e02; roughness:0.9"
+      position="-0.02 0.952 0.03" rotation="0 15 0"></a-box>
+    <a-box width="0.18" height="0.006" depth="0.018"
+      material="color:#2a0e02; roughness:0.9"
+      position="-0.02 0.952 0" rotation="0 15 0"></a-box>
+    <a-box width="0.18" height="0.006" depth="0.018"
+      material="color:#2a0e02; roughness:0.9"
+      position="-0.02 0.952 -0.03" rotation="0 15 0"></a-box>
+    
+    <a-sphere radius="0.022" material="color:#22aa22; roughness:0.9"
+      position=" 0.08 0.950 -0.06"></a-sphere>
+    <a-sphere radius="0.018" material="color:#33bb33; roughness:0.9"
+      position=" 0.10 0.948 -0.04"></a-sphere>
+    
+    <a-box width="0.012" height="0.006" depth="0.22"
+      material="color:#cccccc; roughness:0.1; metalness:0.95"
+      position="-0.30 0.920 0" rotation="0 0 0"></a-box>
+    <a-box width="0.008" height="0.006" depth="0.06"
+      material="color:#cccccc; roughness:0.1; metalness:0.95"
+      position="-0.306 0.920 0.08" rotation="0 0 0"></a-box>
+    <a-box width="0.008" height="0.006" depth="0.06"
+      material="color:#cccccc; roughness:0.1; metalness:0.95"
+      position="-0.294 0.920 0.08"></a-box>
+    
+    <a-box width="0.014" height="0.006" depth="0.22"
+      material="color:#cccccc; roughness:0.1; metalness:0.95"
+      position=" 0.30 0.920 0"></a-box>
+  </a-entity>
+
+  
+  
+  <a-entity position="-0.42 0 0.05">
+    <a-cylinder radius="0.10" height="0.17" segments-radial="32" material="color:#fffef8; roughness:0.22; metalness:0.05" position="0 1.0 0" shadow="cast:true"></a-cylinder>
+    <a-torus radius="0.10" radius-tubular="0.008" rotation="90 0 0" material="color:#c8a020; roughness:0.15; metalness:0.9" position="0 1.085 0"></a-torus>
+    <a-torus radius="0.075" radius-tubular="0.016" arc="180" segments-radial="16" segments-tubular="12" material="color:#f5f0e5; roughness:0.35" position="0.128 1.0 0" rotation="0 0 90"></a-torus>
+  </a-entity>
+
+  
+  <a-entity position="0.42 0 0.05">
+    <a-cylinder radius="0.10" height="0.17" segments-radial="32" material="color:#fffef8; roughness:0.22; metalness:0.05" position="0 1.0 0" shadow="cast:true"></a-cylinder>
+    <a-torus radius="0.10" radius-tubular="0.008" rotation="90 0 0" material="color:#c8a020; roughness:0.15; metalness:0.9" position="0 1.085 0"></a-torus>
+    <a-torus radius="0.075" radius-tubular="0.016" arc="180" segments-radial="16" segments-tubular="12" material="color:#f5f0e5; roughness:0.35" position="-0.128 1.0 0" rotation="0 0 -90"></a-torus>
+  </a-entity>
+
+  
+  <a-entity position="-0.35 0 -0.25">
+    <a-cylinder radius="0.15" height="0.02" segments-radial="32" material="color:#ffffff; roughness:0.3; emissive:#ffffff; emissiveIntensity:0.3" position="0 0.924 0" shadow="cast:true"></a-cylinder>
+    <a-torus radius="0.148" radius-tubular="0.006" rotation="90 0 0" material="color:#ffaa00; roughness:0.15; metalness:0.9" position="0 0.934 0"></a-torus>
+    
+    <a-box width="0.01" height="0.01" depth="0.15" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.18 0.925 0"></a-box>
+    <a-box width="0.007" height="0.01" depth="0.04" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.185 0.925 0.055"></a-box>
+    <a-box width="0.007" height="0.01" depth="0.04" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.175 0.925 0.055"></a-box>
+    
+    <a-box width="0.012" height="0.01" depth="0.15" material="color:#cccccc; roughness:0.1; metalness:0.95" position="0.18 0.925 0"></a-box>
+  </a-entity>
+
+  
+  <a-entity position="0.35 0 -0.25">
+    <a-cylinder radius="0.15" height="0.02" segments-radial="32" material="color:#ffffff; roughness:0.3; emissive:#ffffff; emissiveIntensity:0.3" position="0 0.924 0" shadow="cast:true"></a-cylinder>
+    <a-torus radius="0.148" radius-tubular="0.006" rotation="90 0 0" material="color:#ffaa00; roughness:0.15; metalness:0.9" position="0 0.934 0"></a-torus>
+    
+    <a-box width="0.01" height="0.01" depth="0.15" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.18 0.925 0"></a-box>
+    <a-box width="0.007" height="0.01" depth="0.04" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.185 0.925 0.055"></a-box>
+    <a-box width="0.007" height="0.01" depth="0.04" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.175 0.925 0.055"></a-box>
+    
+    <a-box width="0.012" height="0.01" depth="0.15" material="color:#cccccc; roughness:0.1; metalness:0.95" position="0.18 0.925 0"></a-box>
+  </a-entity>
+
+  
+  <a-entity position="0.15 0 -0.35">
+    
+    <a-sphere radius="0.12" material="color:#cccccc; roughness:0.2; metalness:0.85; emissive:#cccccc; emissiveIntensity:0.2" position="0 0.99 0" scale="1 0.9 1" shadow="cast:true"></a-sphere>
+    
+    <a-cone radius-bottom="0.025" radius-top="0.015" height="0.12" material="color:#cccccc; roughness:0.2; metalness:0.85" position="0.11 1.0 0" rotation="0 0 -70"></a-cone>
+    
+    <a-torus radius="0.08" radius-tubular="0.015" arc="180" segments-radial="12" material="color:#333; roughness:0.6" position="-0.08 1.05 0" rotation="0 0 90"></a-torus>
+    
+    <a-cylinder radius="0.08" height="0.03" material="color:#cccccc; roughness:0.2; metalness:0.85" position="0 1.095 0"></a-cylinder>
+    <a-cylinder radius="0.02" height="0.04" material="color:#333; roughness:0.6" position="0 1.125 0"></a-cylinder>
+  </a-entity>
+
+  
+  <a-box width="0.012" height="0.006" depth="0.18" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.55 0.920 -0.15"></a-box>
+  <a-box width="0.008" height="0.006" depth="0.05" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.556 0.920 -0.065"></a-box>
+  <a-box width="0.008" height="0.006" depth="0.05" material="color:#cccccc; roughness:0.1; metalness:0.95" position="-0.544 0.920 -0.065"></a-box>
+  
+  <a-box width="0.014" height="0.006" depth="0.18" material="color:#cccccc; roughness:0.1; metalness:0.95" position="0.55 0.920 -0.15"></a-box>
+  
+  <a-box width="0.012" height="0.006" depth="0.16" material="color:#cccccc; roughness:0.1; metalness:0.95" position="0.58 0.920 -0.15"></a-box>
+  <a-sphere radius="0.015" material="color:#dddddd; roughness:0.1; metalness:0.9" position="0.58 0.920 -0.065" scale="1.3 0.4 1"></a-sphere>
+
+  <a-entity position="-0.44 0 0.15">
+    
+    <a-cylinder radius="0.22" height="0.007"
+      material="color:#5a0010; roughness:0.95"
+      position="0 0.917 0"></a-cylinder>
+    
+    <a-cylinder radius="0.185" height="0.56" segments-radial="48"
+      material="color:#f8f4ed; roughness:0.35; metalness:0.06"
+      position="0 0.935 0" shadow="cast:true"></a-cylinder>
+    
+    <a-torus radius="0.18" radius-tubular="0.08" rotation="90 0 0"
+      material="color:#c8a020; roughness:0.15; metalness:0.9"
+      position="0 0.944 0"></a-torus>
+    
+    <a-torus radius="0.12" radius-tubular="0.12" rotation="90 0 0"
+      material="color:#e0d8c5; roughness:0.5"
+      position="0 0.944 0"></a-torus>
+    
+    <a-cylinder radius="0.108" height="0.54" segments-radial="32"
+      material="color:#f5f0e5; roughness:0.4"
+      position="0 0.959 0"></a-cylinder>
+    
+    <a-cylinder radius="0.10" height="0.8" segments-radial="32"
+      material="color:#fffef8; roughness:0.22; metalness:0.05"
+      position="0 1.032 0" shadow="cast:true"></a-cylinder>
+    
+    <a-torus radius="0.40" radius-tubular="0.010" rotation="90 0 0"
+      material="color:#e8e2d5; roughness:0.3"
+      position="0 1.117 0"></a-torus>
+    
+    <a-torus radius="0.01" radius-tubular="0.072" rotation="90 0 0"
+      material="color:#c8a020; roughness:0.15; metalness:0.9"
+      position="0 1.115 0"></a-torus>
+    
+    <a-torus radius="0.3" radius-tubular="0.03" arc="180"
+      segments-radial="16" segments-tubular="12"
+      material="color:#f5f0e5; roughness:0.35"
+      position="0.128 1.032 0" rotation="0 0 90"></a-torus>
+    
+    <a-cylinder radius="0.088" height="0.660"
+      material="color:#0d0400; roughness:0.02; metalness:0.3"
+      position="0 1.102 0"></a-cylinder>
+    
+    <a-cylinder radius="0.102" height="0.028"
+      material="color:#c8a020; roughness:0.2; metalness:0.85; opacity:0.75; transparent:true"
+      position="0 0.974 0"></a-cylinder>
+    
+    <a-box width="0.024" height="0.6" depth="0.20"
+      material="color:#cccccc; roughness:0.1; metalness:0.95"
+      position="0.16 0.942 0.05" rotation="0 -15 0"></a-box>
+    
+    <a-sphere radius="0.018" material="color:#dddddd; roughness:0.1; metalness:0.9"
+      position="0.205 0.942 0.13" scale="1.3 0.4 1"></a-sphere>
+  </a-entity>
+
+
+  <a-entity position="0.44 0 0.15">
+    
+    <a-cylinder radius="0.22" height="0.007"
+      material="color:#5a0010; roughness:0.95"
+      position="0 0.917 0"></a-cylinder>
+    
+    <a-cylinder radius="0.185" height="0.022" segments-radial="48"
+      material="color:#f8f6ef; roughness:0.35; metalness:0.06"
+      position="0 0.935 0" shadow="cast:true"></a-cylinder>
+    <a-torus radius="0.178" radius-tubular="0.008" rotation="90 0 0"
+      material="color:#c8a020; roughness:0.15; metalness:0.9"
+      position="0 0.944 0"></a-torus>
+    <a-torus radius="0.12" radius-tubular="0.005" rotation="90 0 0"
+      material="color:#e0d8c5; roughness:0.5"
+      position="0 0.944 0"></a-torus>
+    
+    <a-cylinder radius="0.208" height="0.24" segments-radial="32"
+      material="color:#f5f0e5; roughness:0.4"
+      position="0 0.959 0"></a-cylinder>
+    
+    <a-cylinder radius="0.10" height="0.80" segments-radial="32"
+      material="color:#fffdf5; roughness:0.22; metalness:0.5"
+      position="0 1.032 0" shadow="cast:true"></a-cylinder>
+    <a-torus radius="0.10" radius-tubular="0.008" rotation="90 0 0"
+      material="color:#e56d4; roughness:0.3"
+      position="0 1.117 0"></a-torus>
+    <a-torus radius="0.101" radius-tubular="0.006" rotation="90 0 0"
+      material="color:blue; roughness:0.15; metalness:0.9"
+      position="0 1.115 0"></a-torus>
+    
+    <a-torus radius="0.15" radius-tubular="0.006" arc="180"
+      segments-radial="16" segments-tubular="12"
+      material="color:#f5f0e5; roughness:0.35"
+      position="-0.128 1.032 0" rotation="0 0 -90"></a-torus>
+    
+    <a-cylinder radius="0.088" height="0.66"
+      material="color:#4a1c06; roughness:0.02; metalness:0.22"
+      position="0 1.102 0"></a-cylinder>
+    
+    <a-cylinder radius="0.302" height="0.48"
+      material="color:#c8a020; roughness:0.2; metalness:0.85; opacity:0.75; transparent:true"
+      position="0 0.974 0"></a-cylinder>
+    
+    <a-box width="0.014" height="0.6" depth="0.20"
+      material="color:#cccccc; roughness:0.1; metalness:0.95"
+      position="-0.16 0.942 0.05" rotation="0 15 0"></a-box>
+    <a-sphere radius="0.018" material="color:#dddddd; roughness:0.1; metalness:0.9"
+      position="-0.205 0.942 0.13" scale="1.3 0.4 1"></a-sphere>
+  </a-entity>
+
+  <a-entity position="0 0 1.35">
+    
+    <a-box width="0.58" height="0.05" depth="0.55"
+      material="color:#1a0808; roughness:0.5" position="0 0.5 0" shadow="cast:true"></a-box>
+    
+    <a-box width="0.54" height="0.06" depth="0.51"
+      material="color:#7a0a1a; roughness:0.85" position="0 0.532 0"></a-box>
+    
+    <a-box width="0.54" height="0.012" depth="0.012"
+      material="color:#c8a020; roughness:0.2; metalness:0.85"
+      position="0 0.548 -0.255"></a-box>
+    
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position=" 0.23 0.25  0.22"></a-cylinder>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position="-0.23 0.25  0.22"></a-cylinder>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position=" 0.23 0.25 -0.22"></a-cylinder>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position="-0.23 0.25 -0.22"></a-cylinder>
+    
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position=" 0.23 0.01  0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position="-0.23 0.01  0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position=" 0.23 0.01 -0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position="-0.23 0.01 -0.22"></a-cylinder>
+    
+    <a-box width="0.46" height="0.025" depth="0.025" material="color:#1a0808" position="0 0.24  0.22"></a-box>
+    <a-box width="0.46" height="0.025" depth="0.025" material="color:#1a0808" position="0 0.24 -0.22"></a-box>
+    
+    <a-cylinder radius="0.025" height="0.72" material="color:#1a0808; roughness:0.4; metalness:0.2" position=" 0.21 0.91 0.22"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.72" material="color:#1a0808; roughness:0.4; metalness:0.2" position="-0.21 0.91 0.22"></a-cylinder>
+    
+    <a-box width="0.5" height="0.08" depth="0.05"
+      material="color:#1a0808; roughness:0.45; metalness:0.2" position="0 1.29 0.22"></a-box>
+    
+    <a-box width="0.42" height="0.28" depth="0.04"
+      material="color:#7a0a1a; roughness:0.85" position="0 1.02 0.22"></a-box>
+    
+    <a-box width="0.42" height="0.012" depth="0.012"
+      material="color:#c8a020; roughness:0.2; metalness:0.85" position="0 1.162 0.2"></a-box>
+    <a-box width="0.42" height="0.012" depth="0.012"
+      material="color:#c8a020; roughness:0.2; metalness:0.85" position="0 0.882 0.2"></a-box>
+  </a-entity>
+
+  
+  <a-entity position="0 0 -1.35" rotation="0 180 0">
+    <a-box width="0.58" height="0.05" depth="0.55"
+      material="color:#1a0808; roughness:0.5" position="0 0.5 0" shadow="cast:true"></a-box>
+    <a-box width="0.54" height="0.06" depth="0.51"
+      material="color:#7a0a1a; roughness:0.85" position="0 0.532 0"></a-box>
+    <a-box width="0.54" height="0.012" depth="0.012"
+      material="color:#c8a020; roughness:0.2; metalness:0.85" position="0 0.548 0.255"></a-box>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position=" 0.23 0.25  0.22"></a-cylinder>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position="-0.23 0.25  0.22"></a-cylinder>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position=" 0.23 0.25 -0.22"></a-cylinder>
+    <a-cylinder radius="0.03" height="0.5" material="color:#1a0808; roughness:0.4; metalness:0.2" position="-0.23 0.25 -0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position=" 0.23 0.01  0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position="-0.23 0.01  0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position=" 0.23 0.01 -0.22"></a-cylinder>
+    <a-cylinder radius="0.038" height="0.02" material="color:#c8a020; roughness:0.2; metalness:0.9" position="-0.23 0.01 -0.22"></a-cylinder>
+    <a-box width="0.46" height="0.025" depth="0.025" material="color:#1a0808" position="0 0.24  0.22"></a-box>
+    <a-box width="0.46" height="0.025" depth="0.025" material="color:#1a0808" position="0 0.24 -0.22"></a-box>
+    <a-cylinder radius="0.025" height="0.72" material="color:#1a0808; roughness:0.4; metalness:0.2" position=" 0.21 0.91 -0.22"></a-cylinder>
+    <a-cylinder radius="0.025" height="0.72" material="color:#1a0808; roughness:0.4; metalness:0.2" position="-0.21 0.91 -0.22"></a-cylinder>
+    <a-box width="0.5" height="0.08" depth="0.05"
+      material="color:#1a0808; roughness:0.45; metalness:0.2" position="0 1.29 -0.22"></a-box>
+    <a-box width="0.42" height="0.28" depth="0.04"
+      material="color:#7a0a1a; roughness:0.85" position="0 1.02 -0.22"></a-box>
+    <a-box width="0.42" height="0.012" depth="0.012"
+      material="color:#c8a020; roughness:0.2; metalness:0.85" position="0 1.162 -0.2"></a-box>
+    <a-box width="0.42" height="0.012" depth="0.012"
+      material="color:#c8a020; roughness:0.2; metalness:0.85" position="0 0.882 -0.2"></a-box>
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
